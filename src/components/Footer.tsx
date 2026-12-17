@@ -104,7 +104,7 @@ export function Footer() {
         <div className="flex flex-col-reverse gap-3 border-t border-line pt-7 text-sm md:flex-row md:items-center md:justify-between">
           <p className="text-muted">© {new Date().getFullYear()} Refocus AI. All rights reserved.</p>
           <div className="flex gap-6 text-ink">
-            <a href={CONTACT.linkedin} className="hover:text-accent">
+            <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
               LinkedIn
             </a>
             <a href={`mailto:${CONTACT.email}`} className="hover:text-accent">

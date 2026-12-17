@@ -15,7 +15,7 @@ export const CONTACT = {
   phone: "+971 56 955 3558",
   phoneHref: "tel:+971569553558",
   location: "Dubai, UAE",
-  linkedin: "#",
+  linkedin: "https://www.linkedin.com/company/refocus-ai/",
 };
 
 export const NAV_LINKS = [
