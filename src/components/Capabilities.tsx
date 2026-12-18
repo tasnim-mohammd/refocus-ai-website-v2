@@ -1,5 +1,5 @@
 import { STATS } from "../content";
-import { Container, SectionLabel } from "./ui";
+import { Container } from "./ui";
 
 export function Capabilities() {
   return (
@@ -17,9 +17,6 @@ export function Capabilities() {
           <div className="relative flex flex-col gap-10 md:gap-[72px]">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="flex flex-col gap-5">
-                <SectionLabel number="03" tone="light">
-                  By the numbers
-                </SectionLabel>
                 <h2 className="font-display text-[36px] leading-[1.05] font-semibold tracking-[-0.03em] text-white md:text-[56px]">
                   Our Capabilities
                 </h2>

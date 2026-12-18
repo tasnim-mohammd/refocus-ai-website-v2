@@ -91,14 +91,12 @@ export function SectionLabel({
 }
 
 export function SectionHeading({
-  number,
-  label,
   title,
   aside,
   action,
 }: {
-  number: string;
-  label: string;
+  number?: string;
+  label?: string;
   title: string;
   aside: string;
   action?: ReactNode;
@@ -106,7 +104,6 @@ export function SectionHeading({
   return (
     <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div className="flex max-w-[640px] flex-col gap-5">
-        <SectionLabel number={number}>{label}</SectionLabel>
         <h2 className="font-display text-[36px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink md:text-[56px]">
           {title}
         </h2>

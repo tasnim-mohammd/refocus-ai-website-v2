@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TESTIMONIALS } from "../content";
-import { Container, SectionLabel } from "./ui";
+import { Container } from "./ui";
 
 function QuoteMark() {
   return (
@@ -54,7 +54,6 @@ export function Testimonials() {
     <section id="testimonials" className="py-20 md:py-32">
       <Container className="flex flex-col items-center gap-12 md:gap-14">
         <div className="flex flex-col items-center gap-5 text-center">
-          <SectionLabel number="04">Our impact: client voices</SectionLabel>
           <h2 className="font-display text-[36px] leading-[1.05] font-semibold tracking-[-0.03em] text-ink md:text-[56px]">
             Testimonials
           </h2>
