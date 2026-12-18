@@ -31,12 +31,6 @@ export function Hero() {
           <div className="max-w-[640px]">
             {/* copy */}
             <div className="flex flex-col gap-6 md:gap-7">
-              <p className="flex items-center gap-4 motion-safe:animate-[fadeUp_.7s_ease_both]">
-                <span aria-hidden className="h-px w-12 bg-gradient-to-r from-[#7db4ff] to-[#b69cff]" />
-                <span className="font-serif text-[24px] leading-none text-white/75 italic md:text-[28px]">
-                  Hello, welcome to
-                </span>
-              </p>
               <h1 className="font-display text-[60px] leading-[0.96] font-semibold tracking-[-0.04em] text-white motion-safe:animate-[fadeUp_.7s_.08s_ease_both] sm:text-[80px] xl:text-[104px]">
                 Refocus{" "}
                 <span className="bg-gradient-to-r from-[#7db4ff] to-[#b69cff] bg-clip-text text-transparent">AI</span>
