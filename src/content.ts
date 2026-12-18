@@ -8,12 +8,15 @@ import propertyFinderImg from "./assets/images/property-finder.webp";
 import propertyFinderLogo from "./assets/logos/property-finder-white.svg";
 import mubadalaLogo from "./assets/logos/mubadala-white.svg";
 import nationalFinanceLogo from "./assets/logos/national-finance-white.svg";
+import dubaiAirportsLogo from "./assets/logos/dubai-airports-white.png";
+import dubaiAirportsColorLogo from "./assets/logos/dubai-airports.png";
 
 export const CONTACT = {
   email: "contact@refocus-ai.com",
   bookingEmail: "bart.pietruszka@refocus-ai.com",
   phone: "+971 56 955 3558",
   phoneHref: "tel:+971569553558",
+  whatsapp: "https://wa.me/971569553558",
   location: "Dubai, UAE",
   linkedin: "https://www.linkedin.com/company/refocus-ai/",
 };
@@ -27,6 +30,7 @@ export const NAV_LINKS = [
 ];
 
 export const CLIENTS = [
+  { name: "Dubai Airports", logo: dubaiAirportsLogo, height: "h-7 md:h-9", sector: "Aviation" },
   { name: "Property Finder", logo: propertyFinderLogo, height: "h-9 md:h-11", sector: "Real Estate Tech" },
   { name: "Mubadala", logo: mubadalaLogo, height: "h-6 md:h-7", sector: "Investment" },
   { name: "National Finance", logo: nationalFinanceLogo, height: "h-7 md:h-9", sector: "Financial Services" },
@@ -62,6 +66,14 @@ export const STATS = [
 ];
 
 export const TESTIMONIALS = [
+  {
+    // TODO: confirm exact wording (and whether to show her name) with Bart before final release.
+    name: "Dubai Airports",
+    role: "Head of Transformation",
+    image: dubaiAirportsColorLogo,
+    isLogo: true,
+    quote: "This is the best training I've had in 7 years.",
+  },
   {
     name: "Neal",
     role: "Managing Director, Big 4",

@@ -63,13 +63,13 @@ export function Hero() {
         {/* clients — trusted-by band at the foot of the hero */}
         <div className="border-t border-white/10 bg-[rgb(10_22_48/0.45)] backdrop-blur-md">
           <Container className="flex flex-col gap-6 py-7 md:flex-row md:items-center md:gap-10 md:py-9">
-            <div className="flex shrink-0 flex-col gap-1.5 md:w-[230px]">
+            <div className="flex shrink-0 flex-col gap-1.5 md:w-[200px]">
               <p className="text-[12px] font-semibold tracking-[0.14em] text-[#9ec5ff] uppercase">Our clients</p>
               <p className="text-[15px] leading-snug font-medium text-white/85 md:text-base">
                 Trusted by industry leaders across the GCC
               </p>
             </div>
-            <ul className="grid flex-1 divide-y divide-white/10 border-y border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0 md:border-x md:border-y-0">
+            <ul className="grid flex-1 divide-y divide-white/10 border-y border-white/10 md:grid-cols-4 md:divide-x md:divide-y-0 md:border-x md:border-y-0">
               {CLIENTS.map((c, i) => (
                 <li
                   key={c.name}

@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import logo from "../assets/logos/refocus-logo.png";
 import { CONTACT } from "../content";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { Button, Container } from "./ui";
 
 const SERVICES = ["AI Training", "Automation", "Analytics", "Consulting"];
@@ -44,6 +45,14 @@ export function ContactCta() {
               >
                 {CONTACT.email}
               </a>
+              <a
+                href={CONTACT.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2.5 rounded-full border border-white/25 px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-white/10"
+              >
+                <WhatsAppIcon className="size-[18px] text-[#25d366]" /> WhatsApp
+              </a>
             </div>
           </div>
         </div>
@@ -71,6 +80,16 @@ export function Footer() {
               <li>
                 <a href={CONTACT.phoneHref} className="flex items-center gap-2.5 hover:text-accent">
                   <Phone className="size-4 text-accent" /> {CONTACT.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 hover:text-[#1da851]"
+                >
+                  <WhatsAppIcon className="size-4 text-[#25d366]" /> Chat on WhatsApp
                 </a>
               </li>
               <li>
