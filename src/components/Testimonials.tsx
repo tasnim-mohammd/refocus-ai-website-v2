@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { TESTIMONIALS } from "../content";
 import { Container } from "./ui";
@@ -41,6 +41,7 @@ export function Testimonials() {
   const [paused, setPaused] = useState(false);
   const count = TESTIMONIALS.length;
   const go = useCallback((d: number) => setActive((a) => (a + d + count) % count), [count]);
+  const touchX = useRef<number | null>(null);
 
   useEffect(() => {
     if (paused) return;
@@ -68,12 +69,20 @@ export function Testimonials() {
             <ArrowButton dir="prev" onClick={() => go(-1)} />
           </div>
 
-          <figure className="flex flex-1 flex-col items-center gap-6 rounded-[28px] border border-line bg-white px-6 pt-10 pb-8 text-center shadow-[0_40px_80px_rgb(38_64_153/0.08)] md:gap-9 md:rounded-[40px] md:px-20 md:pt-[72px] md:pb-14">
+          <figure
+            onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (touchX.current === null) return;
+              const dx = e.changedTouches[0].clientX - touchX.current;
+              touchX.current = null;
+              if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+            }}
+            className="flex min-w-0 flex-1 flex-col items-center gap-6 rounded-[28px] border border-line bg-white px-6 pt-10 pb-8 text-center shadow-[0_40px_80px_rgb(38_64_153/0.08)] md:gap-9 md:rounded-[40px] md:px-20 md:pt-[72px] md:pb-14">
             <QuoteMark />
             <blockquote
               key={active}
               aria-live="polite"
-              className="flex min-h-[220px] items-center font-display text-[21px] leading-[1.4] font-medium tracking-[-0.015em] text-ink motion-safe:animate-[fadeUp_.5s_ease] md:min-h-[200px] md:text-[34px]"
+              className="flex min-h-[220px] max-w-full items-center font-display break-words text-[21px] leading-[1.4] font-medium tracking-[-0.015em] text-ink motion-safe:animate-[fadeUp_.5s_ease] md:min-h-[200px] md:text-[34px]"
             >
               <p>{t.quote}</p>
             </blockquote>
@@ -82,11 +91,8 @@ export function Testimonials() {
               <span className="text-sm text-muted">{t.role}</span>
             </figcaption>
 
-            <div className="flex w-full items-center justify-between gap-3 md:w-auto md:justify-center">
-              <div className="md:hidden">
-                <ArrowButton dir="prev" onClick={() => go(-1)} />
-              </div>
-              <div className="flex items-center gap-2 md:gap-3" role="tablist" aria-label="Choose testimonial">
+            <div className="flex w-full items-center justify-center md:w-auto">
+              <div className="flex flex-wrap items-center justify-center gap-1.5 md:gap-3" role="tablist" aria-label="Choose testimonial">
                 {TESTIMONIALS.map((p, i) => {
                   const on = i === active;
                   return (
@@ -111,9 +117,6 @@ export function Testimonials() {
                     </button>
                   );
                 })}
-              </div>
-              <div className="md:hidden">
-                <ArrowButton dir="next" onClick={() => go(1)} />
               </div>
             </div>
           </figure>
